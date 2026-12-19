@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.0
+- `androidBuild { requiredNativeLibs }` on the app plugin: `assemble` and `install` fail an APK
+  that lacks one of those `<abi>/<file>` libraries, which a skipped native build leaves out of a
+  gitignored jniLibs.
+
 ## 0.2.0
 - Republished for the Plugin Portal review, `partwright.ink` now verified by DNS.
 

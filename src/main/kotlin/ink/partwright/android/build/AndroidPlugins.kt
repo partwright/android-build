@@ -7,7 +7,7 @@ import org.gradle.api.JavaVersion
 import org.gradle.api.Plugin
 import org.gradle.api.Project
 
-/** An Android app: SDK levels and JVM target from the catalog, JUnit 5 for unit tests. */
+/** An Android app: SDK levels and JVM target from the catalog, JUnit 5, required native libraries. */
 class AppPlugin : Plugin<Project> {
     override fun apply(project: Project) {
         project.pluginManager.apply("com.android.application")
@@ -22,6 +22,7 @@ class AppPlugin : Plugin<Project> {
             testOptions.unitTests.all { it.useJUnitPlatform() }
         }
         project.pinJvmTarget(catalog.jvmTarget, jdkRelease = false)
+        project.checkNativeLibs(project.extensions.create("androidBuild", AndroidBuildExtension::class.java))
     }
 }
 

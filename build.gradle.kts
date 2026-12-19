@@ -6,7 +6,7 @@ plugins {
 }
 
 group = "ink.partwright"
-version = "0.2.0"
+version = "0.3.0"
 
 // AGP and Kotlin come from the app that applies these plugins; the tests put them on the classpath.
 val testedPlugins = configurations.create("testedPlugins")
@@ -40,7 +40,8 @@ gradlePlugin {
             implementationClass = "ink.partwright.android.build.AppPlugin"
             displayName = "Android application convention"
             description = "Applies the Android application plugin with SDK levels and the JVM target " +
-                "read from the version catalog, and JUnit 5 for unit tests."
+                "read from the version catalog, JUnit 5 for unit tests, and fails an APK that lacks " +
+                "a native library the app requires."
             tags = listOf("android", "convention")
             compatibility { features { configurationCache = true } }
         }

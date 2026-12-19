@@ -81,6 +81,20 @@ class ConventionTest {
         assertTrue(out.contains("needs version 'minSdk' in the 'libs' catalog (gradle/libs.versions.toml"), out)
     }
 
+    @Test
+    fun `refuses an APK without a required native library`() {
+        project(catalog)
+        File(dir, "app/build.gradle.kts").appendText(
+            "\nandroidBuild { requiredNativeLibs.add(\"arm64-v8a/libneeded.so\") }\n"
+        )
+        val out = runner(":app:assembleDebug").buildAndFail().output
+        assertTrue(out.contains("app-debug.apk lacks [arm64-v8a/libneeded.so]"), out)
+
+        write("app/src/main/jniLibs/arm64-v8a/libneeded.so", "not an ELF, never loaded\n")
+        val built = runner(":app:assembleDebug").build().output
+        assertTrue(built.contains(":app:checkDebugApkNativeLibs"), built)
+    }
+
     private companion object {
         /** Class file major version of Java 17 bytecode. */
         const val JAVA_17_CLASS_MAJOR = 61

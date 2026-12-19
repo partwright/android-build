@@ -30,6 +30,14 @@ The root build names each plugin once, `alias(libs.plugins.<name>) apply false`,
 version; modules apply it by bare `id(...)`. A plugin from an included build has no version, so a
 module that asks for one fails with "already on the classpath with an unknown version".
 
+## Required native libraries
+
+An app whose jniLibs a script builds, gitignored, lists them in `androidBuild { requiredNativeLibs
+}`. A checkout that skipped the script otherwise packages an APK that installs and crashes on the
+first `loadLibrary`. The check reads the packaged APK, not the source folder, so a library a
+packaging rule drops fails too. Entries carry the ABI: an app may package other ABIs from
+dependencies and its own libraries for one.
+
 ## Not here
 
 Native toolchains (Go, Rust, musl, MCP wheels) stay in coderote, the one app that builds them.
