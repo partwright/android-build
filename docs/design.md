@@ -26,6 +26,10 @@ when `ink.partwright.android.build.dir` names one in the machine's `gradle.prope
 includeBuild(...) }`, so edits here reach every app without a release. Nothing machine-specific is in
 the repository.
 
+The root build names each plugin once, `alias(libs.plugins.<name>) apply false`, with the catalog's
+version; modules apply it by bare `id(...)`. A plugin from an included build has no version, so a
+module that asks for one fails with "already on the classpath with an unknown version".
+
 ## Not here
 
 Native toolchains (Go, Rust, musl, MCP wheels) stay in coderote, the one app that builds them.
