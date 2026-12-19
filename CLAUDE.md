@@ -7,8 +7,10 @@ Published to the Gradle Plugin Portal; its own public repository, ignored by the
 
 ## Commands
 
-- `./check.sh` — `validatePlugins` and the TestKit tests, which build a fixture app, library and JVM
-  module on the SDK; `--fast` compiles only; 77 without a JDK or `ANDROID_HOME`.
+- `./check.sh` — ds-mobile's `versions.py`: the lab's Android builds on one Gradle, AGP, Kotlin and
+  library set, skipped without a ds-mobile checkout; `validatePlugins` and the TestKit tests, which
+  build a fixture app, library and JVM module on the SDK; `--fast` compiles only; 77 without a JDK
+  or `ANDROID_HOME`.
 - Release: [docs/publishing.md](docs/publishing.md).
 
 ## Rules
