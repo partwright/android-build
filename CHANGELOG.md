@@ -1,5 +1,8 @@
 # Changelog
 
-## Unreleased
+## 0.2.0
+- Republished for the Plugin Portal review, `partwright.ink` now verified by DNS.
+
+## 0.1.0
 - `ink.partwright.android.build.app`, `.library` and `.jvm`: SDK levels and the JVM target from the
   app's `libs` catalog, JUnit 5 for unit tests, Kotlin and Java output pinned to the JVM target.

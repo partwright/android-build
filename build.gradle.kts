@@ -6,7 +6,7 @@ plugins {
 }
 
 group = "ink.partwright"
-version = "0.1.0"
+version = "0.2.0"
 
 // AGP and Kotlin come from the app that applies these plugins; the tests put them on the classpath.
 val testedPlugins = configurations.create("testedPlugins")
