@@ -95,6 +95,17 @@ class ConventionTest {
         assertTrue(built.contains(":app:checkDebugApkNativeLibs"), built)
     }
 
+    @Test
+    fun `builds unsigned and says why when signing is external`() {
+        project(catalog)
+        val out = runner(":app:assembleDebug", "-P$EXTERNAL_SIGNING=sign it with the device's tool").build().output
+
+        assertTrue(out.contains("are unsigned ($EXTERNAL_SIGNING): sign it with the device's tool"), out)
+        assertTrue(":app:validateSigningDebug" !in out, out)
+        val apk = File(dir, "app/build/outputs/apk/debug").listFiles()!!.single { it.extension == "apk" }
+        assertTrue(apk.name.endsWith("-unsigned.apk"), apk.name)
+    }
+
     private companion object {
         /** Class file major version of Java 17 bytecode. */
         const val JAVA_17_CLASS_MAJOR = 61

@@ -38,6 +38,15 @@ first `loadLibrary`. The check reads the packaged APK, not the source folder, so
 packaging rule drops fails too. Entries carry the ABI: an app may package other ABIs from
 dependencies and its own libraries for one.
 
+## External signing
+
+A machine whose keys live elsewhere, such as a phone whose signing app holds them, sets
+`ink.partwright.android.build.externalSigning` in its `gradle.properties` to the step that signs.
+Every variant then builds unsigned and `assemble` warns with that text. Otherwise AGP makes a debug
+keystore of its own, and an APK under it fails as an update of the installed app; an unsigned one
+cannot be installed by mistake. A machine property, not a build-script setting, so other machines
+build as before.
+
 ## Not here
 
 Native toolchains (Go, Rust, musl, MCP wheels) stay in coderote, the one app that builds them.
