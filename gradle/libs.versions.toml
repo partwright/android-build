@@ -1,0 +1,16 @@
+[versions]
+# The lowest each app may run: the plugins compile against these, an app's own pin decides at run time.
+agp = "9.4.1"
+kotlin = "2.5.0"
+junit = "6.1.3"
+pluginPublish = "2.2.1"
+
+[libraries]
+android-gradle-plugin = { module = "com.android.tools.build:gradle", version.ref = "agp" }
+kotlin-gradle-plugin = { module = "org.jetbrains.kotlin:kotlin-gradle-plugin", version.ref = "kotlin" }
+junit-bom = { module = "org.junit:junit-bom", version.ref = "junit" }
+junit-jupiter = { module = "org.junit.jupiter:junit-jupiter" }
+junit-launcher = { module = "org.junit.platform:junit-platform-launcher" }
+
+[plugins]
+plugin-publish = { id = "com.gradle.plugin-publish", version.ref = "pluginPublish" }

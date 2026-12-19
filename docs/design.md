@@ -1,0 +1,32 @@
+# Design
+
+## The app owns the numbers, the plugin owns the wiring
+
+Each app keeps `compileSdk`, `compileSdkMinor`, `minSdk`, `targetSdk` and `jvmTarget` in
+`[versions]` of its `libs` catalog; the plugins read them when applied, and a module's own `android
+{}` block, evaluated after, overrides any of them. A missing required key fails configuration with
+the key's name. `jvmTarget` defaults to 17: the phone builds on its only JDK, 21, and AGP takes
+17-21.
+
+## AGP and Kotlin come from the app
+
+AGP and the Kotlin Gradle plugin are `compileOnly`: the app's own pin, on the root classpath through
+`apply false`, is what runs. The plugins compile against the lowest supported pair in
+`gradle/libs.versions.toml`, so they run on that or newer within the major. The tests put the same
+pair on the TestKit classpath (`testedPlugins`).
+
+The `jvm` plugin adds `-Xjdk-release` and `options.release` too: a newer JDK's API would compile on
+the Mac and fail on the phone. The Android plugins leave that to AGP's boot classpath.
+
+## How an app takes it
+
+A release from the Plugin Portal, pinned in the app's catalog like AGP. A local checkout replaces it
+when `ink.partwright.android.build.dir` names one in the machine's `gradle.properties`
+(`$GRADLE_USER_HOME`): the app's `settings.gradle.kts` passes it to `pluginManagement {
+includeBuild(...) }`, so edits here reach every app without a release. Nothing machine-specific is in
+the repository.
+
+## Not here
+
+Native toolchains (Go, Rust, musl, MCP wheels) stay in coderote, the one app that builds them.
+ktlint and detekt stay per app until a second app wants the same setup.
