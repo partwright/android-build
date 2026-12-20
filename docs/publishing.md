@@ -8,3 +8,9 @@ final once published, so bump `version` in `build.gradle.kts` and the changelog 
 2. The owner publishes; the key is the fnox profile `android-build`:
    `secrets exec --why "publish android-build <version>" android-build -- ./gradlew publishPlugins`
 3. Tag `v<version>` and push it; bump the pin in each app's catalog.
+
+Without the Mac, from a phone: the `publish` workflow
+([publish.yml](../.github/workflows/publish.yml)) runs the gate, publishes and pushes the tag; Actions,
+`publish`, Run workflow. It refuses a version already tagged. The key is the repository secrets
+`GRADLE_PUBLISH_KEY` and `GRADLE_PUBLISH_SECRET`, the same pair as the fnox profile; the Portal shows
+it under the account's API Keys. A regenerated pair goes into both places.
