@@ -18,6 +18,7 @@ internal enum class Key(val id: String) {
     MIN_SDK("minSdk"),
     TARGET_SDK("targetSdk"),
     JVM_TARGET("jvmTarget"),
+    COMPOSE_BOM("composeBom"),
 }
 
 /** Reads whole-number versions from the app's catalog, failing with the key to add. */
@@ -25,8 +26,10 @@ internal class Catalog(private val project: Project) {
     private val catalog: VersionCatalog? =
         project.extensions.findByType(VersionCatalogsExtension::class.java)?.find(CATALOG)?.orElse(null)
 
+    fun text(key: Key): String? = catalog?.findVersion(key.id)?.orElse(null)?.requiredVersion
+
     fun optional(key: Key): Int? {
-        val text = catalog?.findVersion(key.id)?.orElse(null)?.requiredVersion ?: return null
+        val text = text(key) ?: return null
         return text.toIntOrNull()
             ?: throw GradleException("Version '${key.id}' in the '$CATALOG' catalog is '$text', not a whole number.")
     }

@@ -1,7 +1,8 @@
 # android-build
 
 Gradle convention plugins for the lab's Android apps on AGP 9: `ink.partwright.android.build.app`,
-`.library` and `.jvm` set SDK levels, the JVM target and JUnit 5 from each app's version catalog.
+`.library` and `.jvm` set SDK levels, the JVM target, JUnit 5 and one Compose BOM from each app's
+version catalog.
 Published to the Gradle Plugin Portal; its own public repository, ignored by the lab repo, Apache
 2.0. Consumers: coderote, iconoclast; anketa and ds-mobile later.
 

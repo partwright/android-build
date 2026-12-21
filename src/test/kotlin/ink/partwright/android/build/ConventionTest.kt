@@ -106,7 +106,29 @@ class ConventionTest {
         assertTrue(apk.name.endsWith("-unsigned.apk"), apk.name)
     }
 
+    @Test
+    fun `puts the catalog's Compose BOM on every module and refuses a module off it`() {
+        project(catalog + "\ncomposeBom = \"$BOM\"\n")
+        File(dir, "lib/build.gradle.kts").appendText(
+            "\ndependencies { implementation(\"androidx.compose.runtime:runtime\") }\n"
+        )
+        val built = runner(":lib:assembleDebug").build().output
+        assertTrue(built.contains(":lib:checkDebugComposeVersions"), built)
+
+        File(dir, "lib/build.gradle.kts").appendText(
+            "\ndependencies { implementation(\"androidx.compose.runtime:runtime\") { version { strictly(\"$OLD\") } } }\n"
+        )
+        val out = runner(":lib:assembleDebug").buildAndFail().output
+        assertTrue(out.contains("Compose off androidx.compose:compose-bom:$BOM (composeBom in the catalog)"), out)
+        assertTrue(out.contains("debugCompileClasspath: androidx.compose.runtime:runtime $OLD, the BOM has $PINNED"), out)
+    }
+
     private companion object {
+        /** A Compose BOM, the runtime it lists, and an older runtime a module may pin past it. */
+        const val BOM = "2026.12.00"
+        const val PINNED = "1.13.1"
+        const val OLD = "1.13.0"
+
         /** Class file major version of Java 17 bytecode. */
         const val JAVA_17_CLASS_MAJOR = 61
     }

@@ -8,6 +8,18 @@ Each app keeps `compileSdk`, `compileSdkMinor`, `minSdk`, `targetSdk` and `jvmTa
 the key's name. `jvmTarget` defaults to 17: the phone builds on its only JDK, 21, and AGP takes
 17-21.
 
+## One Compose per app
+
+With `composeBom` in `[versions]`, the app and library plugins add `platform(androidx.compose:compose-bom)`
+to every module's `implementation`, so no module names the BOM itself. A BOM only recommends: a
+dependency that wants a newer Compose (the design system's floor) wins on the app's runtime
+classpath, while a library module that never sees it compiles against the BOM. A method whose
+signature changed between the two compiles and then throws `NoSuchMethodError` on the device. So
+`check<Variant>ComposeVersions`, ahead of `pre<Variant>Build`, reads the BOM's POM and fails each
+variant's compile or runtime classpath that resolves a listed module off the BOM's version. A
+strict or enforced platform would silently downgrade that newer dependency instead. Without the key
+the plugins leave Compose alone. ds-mobile's `compose.py` still compares the apps with each other.
+
 ## AGP and Kotlin come from the app
 
 AGP and the Kotlin Gradle plugin are `compileOnly`: the app's own pin, on the root classpath through
