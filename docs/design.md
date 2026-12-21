@@ -10,15 +10,16 @@ the key's name. `jvmTarget` defaults to 17: the phone builds on its only JDK, 21
 
 ## One Compose per app
 
-With `composeBom` in `[versions]`, the app and library plugins add `platform(androidx.compose:compose-bom)`
-to every module's `implementation`, so no module names the BOM itself. A BOM only recommends: a
-dependency that wants a newer Compose (the design system's floor) wins on the app's runtime
-classpath, while a library module that never sees it compiles against the BOM. A method whose
-signature changed between the two compiles and then throws `NoSuchMethodError` on the device. So
-`check<Variant>ComposeVersions`, ahead of `pre<Variant>Build`, reads the BOM's POM and fails each
-variant's compile or runtime classpath that resolves a listed module off the BOM's version. A
-strict or enforced platform would silently downgrade that newer dependency instead. Without the key
-the plugins leave Compose alone. ds-mobile's `compose.py` still compares the apps with each other.
+With `composeBom` in `[versions]`, the app and library plugins add
+`platform(androidx.compose:compose-bom)` to every module's `implementation`, so no module names the
+BOM itself. A BOM only recommends: a dependency that wants a newer Compose (the design system's
+floor) wins on the app's runtime classpath, while a library module that never sees it compiles
+against the BOM. A method whose signature changed between the two compiles and then throws
+`NoSuchMethodError` on the device. So `check<Variant>ComposeVersions`, ahead of `pre<Variant>Build`,
+reads the BOM's POM and fails each variant's compile or runtime classpath that resolves a listed
+module off the BOM's version. A strict or enforced platform would silently downgrade that newer
+dependency instead. Without the key the plugins leave Compose alone. ds-mobile's `compose.py` still
+compares the apps with each other.
 
 ## AGP and Kotlin come from the app
 
@@ -35,8 +36,8 @@ the Mac and fail on the phone. The Android plugins leave that to AGP's boot clas
 A release from the Plugin Portal, pinned in the app's catalog like AGP. A local checkout replaces it
 when `ink.partwright.android.build.dir` names one in the machine's `gradle.properties`
 (`$GRADLE_USER_HOME`): the app's `settings.gradle.kts` passes it to `pluginManagement {
-includeBuild(...) }`, so edits here reach every app without a release. Nothing machine-specific is in
-the repository.
+includeBuild(...) }`, so edits here reach every app without a release. Nothing machine-specific is
+in the repository.
 
 The root build names each plugin once, `alias(libs.plugins.<name>) apply false`, with the catalog's
 version; modules apply it by bare `id(...)`. A plugin from an included build has no version, so a

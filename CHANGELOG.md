@@ -7,8 +7,8 @@
   time.
 
 ## 0.3.0
-- `androidBuild { requiredNativeLibs }` on the app plugin: `assemble` and `install` fail an APK
-  that lacks one of those `<abi>/<file>` libraries, which a skipped native build leaves out of a
+- `androidBuild { requiredNativeLibs }` on the app plugin: `assemble` and `install` fail an APK that
+  lacks one of those `<abi>/<file>` libraries, which a skipped native build leaves out of a
   gitignored jniLibs.
 - `ink.partwright.android.build.externalSigning` in the machine's `gradle.properties`: the app
   builds unsigned, so AGP makes no debug keystore, and `assemble` warns with the property's text,
